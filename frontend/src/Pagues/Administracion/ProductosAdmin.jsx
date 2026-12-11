@@ -1,6 +1,15 @@
 
 import { useEffect, useState } from "react";
 
+function fechaActual() {
+  const fecha = new Date();
+  const anio = fecha.getFullYear();
+  const mes = String(fecha.getMonth() + 1).padStart(2, "0");
+  const dia = String(fecha.getDate()).padStart(2, "0");
+
+  return `${anio}-${mes}-${dia}`;
+}
+
 function ProductosAdmin() {
   const [productos, setProductos] = useState([]);
   const [busqueda, setBusqueda] = useState("");
@@ -13,7 +22,8 @@ function ProductosAdmin() {
     descripcion: "",
     precio: "",
     imagen: "",
-    stock: ""
+    stock: "",
+    fecha_registro: fechaActual()
   });
 
   const API = "https://glamour-beauty-api.onrender.com/api/productos";
@@ -59,7 +69,8 @@ function ProductosAdmin() {
       descripcion: "",
       precio: "",
       imagen: "",
-      stock: ""
+      stock: "",
+      fecha_registro: fechaActual()
     });
 
     setIdEditar(null);
@@ -119,7 +130,10 @@ function ProductosAdmin() {
       descripcion: producto.descripcion || "",
       precio: producto.precio ?? "",
       imagen: producto.imagen || "",
-      stock: producto.stock ?? ""
+      stock: producto.stock ?? "",
+      fecha_registro: producto.fecha_registro
+        ? String(producto.fecha_registro).slice(0, 10)
+        : fechaActual()
     });
 
     setIdEditar(producto.id_producto);
@@ -251,6 +265,15 @@ function ProductosAdmin() {
           required
         />
 
+        <label>Fecha de registro</label>
+        <input
+          type="date"
+          name="fecha_registro"
+          value={formulario.fecha_registro}
+          onChange={manejarCambio}
+          required
+        />
+
         <div className="admin-botones">
 
           <button type="submit" disabled={guardando}>
@@ -299,6 +322,7 @@ function ProductosAdmin() {
               <th>Precio</th>
               <th>Imagen</th>
               <th>Stock</th>
+              <th>Fecha de registro</th>
               <th>Acciones</th>
             </tr>
           </thead>
@@ -306,11 +330,11 @@ function ProductosAdmin() {
           <tbody>
             {cargando ? (
               <tr>
-                <td colSpan="7">Cargando productos...</td>
+                <td colSpan="8">Cargando productos...</td>
               </tr>
             ) : productosFiltrados.length === 0 ? (
               <tr>
-                <td colSpan="7">No se encontraron productos.</td>
+                <td colSpan="8">No se encontraron productos.</td>
               </tr>
             ) : (
               productosFiltrados.map((producto) => (
@@ -321,6 +345,11 @@ function ProductosAdmin() {
                   <td>${Number(producto.precio).toFixed(2)}</td>
                   <td>{producto.imagen}</td>
                   <td>{producto.stock}</td>
+                  <td>
+                    {producto.fecha_registro
+                      ? String(producto.fecha_registro).slice(0, 10)
+                      : "Sin fecha"}
+                  </td>
 
                   <td>
                     <button

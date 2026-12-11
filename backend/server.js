@@ -48,13 +48,7 @@ app.post("/api/clientes", (req, res) => {
 
     conexion.query(
         sql,
-        [
-            nombre,
-            correo,
-            telefono,
-            direccion,
-            fecha_registro || null
-        ],
+        [nombre, correo, telefono, direccion, fecha_registro || null],
         (error, resultado) => {
             if (error) {
                 return res.status(500).json({ error: error.message });
@@ -90,14 +84,7 @@ app.put("/api/clientes/:id", (req, res) => {
 
     conexion.query(
         sql,
-        [
-            nombre,
-            correo,
-            telefono,
-            direccion,
-            fecha_registro || null,
-            req.params.id
-        ],
+        [nombre, correo, telefono, direccion, fecha_registro || null, req.params.id],
         (error, resultado) => {
             if (error) {
                 return res.status(500).json({ error: error.message });
@@ -146,16 +133,24 @@ app.get("/api/productos", (req, res) => {
 
 // REGISTRAR PRODUCTO
 app.post("/api/productos", (req, res) => {
-    const { nombre, descripcion, precio, imagen, stock } = req.body;
+    const {
+        nombre,
+        descripcion,
+        precio,
+        imagen,
+        stock,
+        fecha_registro
+    } = req.body;
 
     const sql = `
-        INSERT INTO producto (nombre, descripcion, precio, imagen, stock)
-        VALUES (?, ?, ?, ?, ?)
+        INSERT INTO producto
+        (nombre, descripcion, precio, imagen, stock, fecha_registro)
+        VALUES (?, ?, ?, ?, ?, ?)
     `;
 
     conexion.query(
         sql,
-        [nombre, descripcion, precio, imagen, stock],
+        [nombre, descripcion, precio, imagen, stock, fecha_registro || null],
         (error, resultado) => {
             if (error) {
                 return res.status(500).json({ error: error.message });
@@ -171,23 +166,37 @@ app.post("/api/productos", (req, res) => {
 
 // ACTUALIZAR PRODUCTO
 app.put("/api/productos/:id", (req, res) => {
-    const { nombre, descripcion, precio, imagen, stock } = req.body;
+    const {
+        nombre,
+        descripcion,
+        precio,
+        imagen,
+        stock,
+        fecha_registro
+    } = req.body;
 
     const sql = `
         UPDATE producto
-        SET nombre=?, descripcion=?, precio=?, imagen=?, stock=?
+        SET nombre=?,
+            descripcion=?,
+            precio=?,
+            imagen=?,
+            stock=?,
+            fecha_registro=?
         WHERE id_producto=?
     `;
 
     conexion.query(
         sql,
-        [nombre, descripcion, precio, imagen, stock, req.params.id],
+        [nombre, descripcion, precio, imagen, stock, fecha_registro || null, req.params.id],
         (error, resultado) => {
             if (error) {
                 return res.status(500).json({ error: error.message });
             }
 
-            res.json({ mensaje: "Producto actualizado correctamente" });
+            res.json({
+                mensaje: "Producto actualizado correctamente"
+            });
         }
     );
 });
@@ -202,7 +211,9 @@ app.delete("/api/productos/:id", (req, res) => {
                 return res.status(500).json({ error: error.message });
             }
 
-            res.json({ mensaje: "Producto eliminado correctamente" });
+            res.json({
+                mensaje: "Producto eliminado correctamente"
+            });
         }
     );
 });
