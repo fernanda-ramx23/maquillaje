@@ -2,6 +2,14 @@
 import { useEffect, useState } from "react";
 
 function ClientesAdmin() {
+  const fechaActual = () => {
+    const hoy = new Date();
+    const anio = hoy.getFullYear();
+    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoy.getDate()).padStart(2, "0");
+    return `${anio}-${mes}-${dia}`;
+  };
+
   const [clientes, setClientes] = useState([]);
   const [busqueda, setBusqueda] = useState("");
   const [idEditar, setIdEditar] = useState(null);
@@ -12,7 +20,8 @@ function ClientesAdmin() {
     nombre: "",
     correo: "",
     telefono: "",
-    direccion: ""
+    direccion: "",
+    fecha_registro: fechaActual()
   });
 
   const API = "https://glamour-beauty-api.onrender.com/api/clientes";
@@ -21,7 +30,6 @@ function ClientesAdmin() {
   const obtenerClientes = async () => {
     try {
       setCargando(true);
-
       const respuesta = await fetch(API);
 
       if (!respuesta.ok) {
@@ -30,7 +38,6 @@ function ClientesAdmin() {
 
       const datos = await respuesta.json();
       setClientes(datos);
-
     } catch (error) {
       console.error(error);
       alert("Error al cargar clientes: " + error.message);
@@ -57,7 +64,8 @@ function ClientesAdmin() {
       nombre: "",
       correo: "",
       telefono: "",
-      direccion: ""
+      direccion: "",
+      fecha_registro: fechaActual()
     });
 
     setIdEditar(null);
@@ -93,7 +101,6 @@ function ClientesAdmin() {
 
       limpiarFormulario();
       setBusqueda("");
-
       await obtenerClientes();
 
     } catch (error) {
@@ -110,7 +117,10 @@ function ClientesAdmin() {
       nombre: cliente.nombre || "",
       correo: cliente.correo || "",
       telefono: cliente.telefono || "",
-      direccion: cliente.direccion || ""
+      direccion: cliente.direccion || "",
+      fecha_registro: cliente.fecha_registro
+        ? String(cliente.fecha_registro).slice(0, 10)
+        : fechaActual()
     });
 
     setIdEditar(cliente.id_cliente);
@@ -227,6 +237,15 @@ function ClientesAdmin() {
           placeholder="Dirección del cliente"
         />
 
+        <label>Fecha de registro</label>
+        <input
+          type="date"
+          name="fecha_registro"
+          value={formulario.fecha_registro}
+          onChange={manejarCambio}
+          required
+        />
+
         <div className="admin-botones">
 
           <button type="submit" disabled={guardando}>
@@ -273,6 +292,7 @@ function ClientesAdmin() {
               <th>Correo</th>
               <th>Teléfono</th>
               <th>Dirección</th>
+              <th>Fecha de registro</th>
               <th>Acciones</th>
             </tr>
           </thead>
@@ -280,11 +300,11 @@ function ClientesAdmin() {
           <tbody>
             {cargando ? (
               <tr>
-                <td colSpan="6">Cargando clientes...</td>
+                <td colSpan="7">Cargando clientes...</td>
               </tr>
             ) : clientesFiltrados.length === 0 ? (
               <tr>
-                <td colSpan="6">No se encontraron clientes.</td>
+                <td colSpan="7">No se encontraron clientes.</td>
               </tr>
             ) : (
               clientesFiltrados.map((cliente) => (
@@ -294,6 +314,11 @@ function ClientesAdmin() {
                   <td>{cliente.correo}</td>
                   <td>{cliente.telefono}</td>
                   <td>{cliente.direccion}</td>
+                  <td>
+                    {cliente.fecha_registro
+                      ? String(cliente.fecha_registro).slice(0, 10)
+                      : "Sin fecha"}
+                  </td>
                   <td>
                     <button
                       type="button"

@@ -2273,3 +2273,136 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Ajustes para celulares */
+@media (max-width: 768px) {
+  img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .container,
+  .contenedor {
+    max-width: 100%;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Menú fijo al desplazarse */
+html {
+  scroll-behavior: smooth;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Evita que el menú tape los títulos */
+section {
+  scroll-margin-top: 90px;
+}
+
+/* Mantener fijo el encabezado y menú */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+/* Evitar que las secciones queden ocultas debajo del menú */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 120px;
+}
+
+/* ===== AJUSTES FINALES PARA CELULARES ===== */
+
+/* Menú fijo */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #f8dce7;
+  box-shadow: 0 3px 12px rgba(120, 50, 80, 0.15);
+}
+
+/* Desplazamiento suave */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 150px;
+}
+
+/* Evitar que las imágenes se salgan de la pantalla */
+img {
+  max-width: 100%;
+}
+
+/* Ajustes para teléfonos */
+@media (max-width: 600px) {
+
+  .header {
+    flex-direction: column;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .logo-img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .logo-text h1 {
+    font-size: 19px;
+  }
+
+  .navbar {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+
+  .navbar a,
+  .dropdown-btn {
+    font-size: 11px;
+    padding: 7px;
+  }
+
+  .producto-card img {
+    height: 170px;
+    object-fit: contain;
+  }
+
+  .galeria-container img {
+    height: 190px;
+    object-fit: contain;
+  }
+
+  .sobre-imagen img {
+    max-height: 260px;
+    object-fit: contain;
+  }
+
+  .videos-contenedor {
+    grid-template-columns: 1fr;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Evitar que los títulos queden debajo del menú */
+section {
+  scroll-margin-top: 150px;
+}

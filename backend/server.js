@@ -32,16 +32,29 @@ app.get("/api/clientes", (req, res) => {
 
 // REGISTRAR CLIENTE
 app.post("/api/clientes", (req, res) => {
-    const { nombre, correo, telefono, direccion } = req.body;
+    const {
+        nombre,
+        correo,
+        telefono,
+        direccion,
+        fecha_registro
+    } = req.body;
 
     const sql = `
-        INSERT INTO cliente (nombre, correo, telefono, direccion)
-        VALUES (?, ?, ?, ?)
+        INSERT INTO cliente
+        (nombre, correo, telefono, direccion, fecha_registro)
+        VALUES (?, ?, ?, ?, ?)
     `;
 
     conexion.query(
         sql,
-        [nombre, correo, telefono, direccion],
+        [
+            nombre,
+            correo,
+            telefono,
+            direccion,
+            fecha_registro || null
+        ],
         (error, resultado) => {
             if (error) {
                 return res.status(500).json({ error: error.message });
@@ -57,23 +70,42 @@ app.post("/api/clientes", (req, res) => {
 
 // ACTUALIZAR CLIENTE
 app.put("/api/clientes/:id", (req, res) => {
-    const { nombre, correo, telefono, direccion } = req.body;
+    const {
+        nombre,
+        correo,
+        telefono,
+        direccion,
+        fecha_registro
+    } = req.body;
 
     const sql = `
         UPDATE cliente
-        SET nombre=?, correo=?, telefono=?, direccion=?
+        SET nombre=?,
+            correo=?,
+            telefono=?,
+            direccion=?,
+            fecha_registro=?
         WHERE id_cliente=?
     `;
 
     conexion.query(
         sql,
-        [nombre, correo, telefono, direccion, req.params.id],
+        [
+            nombre,
+            correo,
+            telefono,
+            direccion,
+            fecha_registro || null,
+            req.params.id
+        ],
         (error, resultado) => {
             if (error) {
                 return res.status(500).json({ error: error.message });
             }
 
-            res.json({ mensaje: "Cliente actualizado correctamente" });
+            res.json({
+                mensaje: "Cliente actualizado correctamente"
+            });
         }
     );
 });
@@ -88,7 +120,9 @@ app.delete("/api/clientes/:id", (req, res) => {
                 return res.status(500).json({ error: error.message });
             }
 
-            res.json({ mensaje: "Cliente eliminado correctamente" });
+            res.json({
+                mensaje: "Cliente eliminado correctamente"
+            });
         }
     );
 });
@@ -175,6 +209,7 @@ app.delete("/api/productos/:id", (req, res) => {
 
 // INICIAR SERVIDOR
 const PORT = process.env.PORT || 3000;
+
 app.listen(PORT, () => {
     console.log(`Servidor de Glamour Beauty activo en puerto ${PORT}`);
 });
