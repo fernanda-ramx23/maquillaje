@@ -15,7 +15,7 @@ function ClientesAdmin() {
     direccion: ""
   });
 
-  const API = "http://localhost:3000/api/clientes";
+  const API = "https://glamour-beauty-api.onrender.com/api/clientes";
 
   // CONSULTAR CLIENTES
   const obtenerClientes = async () => {

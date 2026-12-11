@@ -15,7 +15,7 @@ function Productos() {
   const [idEditar, setIdEditar] = useState(null);
 
   const obtenerProductos = async () => {
-    const respuesta = await fetch("http://localhost:3000/api/productos");
+    const respuesta = await fetch("https://glamour-beauty-api.onrender.com/api/productos");
     const datos = await respuesta.json();
     setProductos(datos);
   };
@@ -35,8 +35,8 @@ function Productos() {
     e.preventDefault();
 
     const url = idEditar
-      ? `http://localhost:3000/api/productos/${idEditar}`
-      : "http://localhost:3000/api/productos";
+      ? `https://glamour-beauty-api.onrender.com/api/productos/${idEditar}`
+      : "https://glamour-beauty-api.onrender.com/api/productos";
 
     const datos = {
       ...formulario,
@@ -79,7 +79,7 @@ function Productos() {
   const eliminarProducto = async (id) => {
     if (!window.confirm("¿Deseas eliminar este producto?")) return;
 
-    await fetch(`http://localhost:3000/api/productos/${id}`, {
+    await fetch(`https://glamour-beauty-api.onrender.com/api/productos/${id}`, {
       method: "DELETE"
     });
 

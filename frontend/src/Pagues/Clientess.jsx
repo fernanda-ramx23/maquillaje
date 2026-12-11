@@ -13,7 +13,7 @@ function Clientes() {
   const [idEditar, setIdEditar] = useState(null);
 
   const obtenerClientes = async () => {
-    const respuesta = await fetch("http://localhost:3000/api/clientes");
+    const respuesta = await fetch("https://glamour-beauty-api.onrender.com/api/clientes");
     const datos = await respuesta.json();
     setClientes(datos);
   };
@@ -33,8 +33,8 @@ function Clientes() {
     e.preventDefault();
 
     const url = idEditar
-      ? `http://localhost:3000/api/clientes/${idEditar}`
-      : "http://localhost:3000/api/clientes";
+      ? `https://glamour-beauty-api.onrender.com/api/clientes/${idEditar}`
+      : "https://glamour-beauty-api.onrender.com/api/clientes";
 
     await fetch(url, {
       method: idEditar ? "PUT" : "POST",
@@ -69,7 +69,7 @@ function Clientes() {
   const eliminarCliente = async (id) => {
     if (!window.confirm("¿Deseas eliminar este cliente?")) return;
 
-    await fetch(`http://localhost:3000/api/clientes/${id}`, {
+    await fetch(`https://glamour-beauty-api.onrender.com/api/clientes/${id}`, {
       method: "DELETE"
     });
 

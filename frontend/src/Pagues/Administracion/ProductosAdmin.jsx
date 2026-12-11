@@ -16,7 +16,7 @@ function ProductosAdmin() {
     stock: ""
   });
 
-  const API = "http://localhost:3000/api/productos";
+  const API = "https://glamour-beauty-api.onrender.com/api/productos";
 
   // CONSULTAR PRODUCTOS
   const obtenerProductos = async () => {
